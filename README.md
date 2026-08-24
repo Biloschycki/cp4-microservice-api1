@@ -392,65 +392,12 @@ docker rmi cp4-microservice-api1:1.0       # remover a imagem
 
 ---
 
-## 📤 Publicando a imagem no Docker Hub
+## 📤Docker Hub
 
-Usuário do Docker Hub deste projeto: **`biloschycki`**
+### 1. Rodar a imagem publicada em qualquer máquina
 
-### 1. Login
 
-```sh
-docker login
-```
-
-Informe seu username (`biloschycki`) e senha, ou de preferência um Access
-Token (gerado em *Account Settings > Security* no Docker Hub).
-
-### 2. Build da imagem com o nome do repositório
-
-O nome da imagem **precisa** seguir o padrão `usuario/nome-da-imagem` para o
-Docker Hub aceitar o `push`:
-
-```sh
-docker build -t biloschycki/cp4-microservice-api1:1.0 .
-```
-
-> Se você já tiver buildado a imagem localmente como `cp4-microservice-api1:1.0` (sem
-> o prefixo do usuário), não precisa rebuildar — basta criar uma nova tag:
-> `docker tag cp4-microservice-api1:1.0 biloschycki/cp4-microservice-api1:1.0`
-
-### 3. Conferir a imagem local
-
-```sh
-docker images
-```
-
-Confirme que aparece uma linha com `REPOSITORY = biloschycki/cp4-microservice-api1` e
-`TAG = 1.0`.
-
-### 4. Enviar (push) a imagem
-
-```sh
-docker push biloschycki/cp4-microservice-api1:1.0
-```
-
-### 5. (Opcional) Marcar também como `latest`
-
-```sh
-docker tag biloschycki/cp4-microservice-api1:1.0 biloschycki/cp4-microservice-api1:latest
-docker push biloschycki/cp4-microservice-api1:latest
-```
-
-### 6. Verificar no Docker Hub
-
-Acesse [hub.docker.com/r/biloschycki/cp4-microservice-api1](https://hub.docker.com/r/biloschycki/cp4-microservice-api1)
-e confirme que a(s) tag(s) aparecem listadas. O repositório é criado
-automaticamente no primeiro `push` (por padrão fica público — pode ser
-tornado privado nas configurações do repositório, se necessário).
-
-### 7. Rodar a imagem publicada em qualquer máquina
-
-Depois de publicada, qualquer pessoa com Docker instalado pode baixar e
-rodar a API sem precisar do código-fonte:
+Rodar a API sem precisar do código-fonte:
 
 ```sh
 docker pull biloschycki/cp4-microservice-api1:1.0
@@ -559,23 +506,6 @@ Exemplo de corpo para `POST /api/v1/pedidos`:
 
 ---
 
-## 🔐 Segurança
-
-Não versione credenciais reais no repositório. Recomenda-se utilizar um
-arquivo `.env` local para desenvolvimento (adicionado ao `.gitignore`), e um
-`.env.example` versionável como referência:
-
-```env
-DB_SERVER_URL=localhost
-DB_SERVER_PORT=3306
-DB_SCHEMA=jogador_dev
-DB_USER=root
-DB_PWD=root_pwd
-SPRING_PROFILES_ACTIVE=dev
-```
-
----
-
 ## ⚠️ Possíveis Problemas
 
 * **Erro de porta em uso:** altere `server.port` ou a porta exposta no Docker
@@ -592,7 +522,4 @@ SPRING_PROFILES_ACTIVE=dev
 
 ---
 
-## ✅ Pronto!
 
-Agora sua aplicação deve estar rodando corretamente, com suporte a múltiplos
-profiles, Docker e script de migration 🚀
